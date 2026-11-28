@@ -3,27 +3,27 @@ export { ExactNanoScheme as ExactNanoServerScheme } from './server/index.mjs';
 export { ExactNanoScheme as ExactNanoFacilitatorScheme } from './facilitator/index.mjs';
 import { H as HelperConfigDeprecated, C as ClientSignerConfig, R as ResourceServerSignerConfig, F as FacilitatorSignerConfig, S as SignerClass, G as GetAccountInfoParams, A as AccountInfoSuccess, a as GetBlockInfoParams, B as BlockInfoSuccess, b as GenerateSendBlockParams, c as GenerateWorkParams, P as ProcessBlockParams, d as ProcessBlockSuccess, W as WorkGenerator, e as BeforeWorkGenerationHook, f as AfterWorkGenerationHook } from './types-CnjI7d9U.mjs';
 export { E as ExactNanoPayload, g as GetAccountParams, h as Headers, N as NanoRpcCallJsonResponse, i as NanoRpcCallParams, j as NanoRpcCallWorkGenerateInternalResponse, k as NanoRpcError, l as ProcessBlockResponse, U as Url, m as WorkGenerateInternalParams, n as WorkGenerationHookContext } from './types-CnjI7d9U.mjs';
+import { Network, AssetAmount } from '@x402/core/types';
 import { WorkDifficultyString, PrivateKeyString, AccountString, RawAmountString, WorkString } from 'nano-sdk/types';
 import { StateBlock } from 'nano-sdk/blocks';
-import { AssetAmount } from '@x402/core/types';
 import 'zod';
 
 /**
  * CAIP-2 network identifier for Nano Mainnet.
  */
-declare const NANO_MAINNET_CAIP2 = "nano:mainnet";
+declare const NANO_MAINNET_CAIP2: Network;
 /**
  * CAIP-2 network identifier for Nano Betanet.
  */
-declare const NANO_BETANET_CAIP2 = "nano:betanet";
+declare const NANO_BETANET_CAIP2: Network;
 /**
  * CAIP-2 network identifier for Nano Testnet.
  */
-declare const NANO_TESTNET_CAIP2 = "nano:testnet";
+declare const NANO_TESTNET_CAIP2: Network;
 /**
- * CAIP-2 network identifier for all Nano networks.
+ * Supported Nano CAIP-2 networks for this mechanism.
  */
-declare const NANO_WILDCARD_CAIP2 = "nano:*";
+declare const SUPPORTED_NANO_NETWORKS: `${string}:${string}`[];
 /**
  * Proof-of-Work difficulty threshold required for valid send blocks on Nano Mainnet.
  * This value ensures send blocks meet the minimum difficulty requirements on mainnet.
@@ -34,10 +34,6 @@ declare const SEND_BLOCK_WORK_THRESHOLD_MAINNET: WorkDifficultyString;
  * This value ensures send blocks meet the minimum difficulty requirements on betanet.
  */
 declare const SEND_BLOCK_WORK_THRESHOLD_BETANET: WorkDifficultyString;
-/**
- * Supported Nano CAIP-2 networks for this mechanism.
- */
-declare const SUPPORTED_NANO_NETWORKS: readonly ["nano:mainnet", "nano:betanet", "nano:testnet", "nano:*"];
 /**
  * Error codes used throughout the ExactNanoScheme implementation.
  */
@@ -241,4 +237,4 @@ declare class Signer implements SignerClass {
 declare const priceRawUnits: typeof priceRawUnits$1;
 declare const priceNanoUnits: typeof priceNanoUnits$1;
 
-export { AccountInfoSuccess, AfterWorkGenerationHook, BeforeWorkGenerationHook, BlockInfoSuccess, CLIENT_NO_WORK, CURRENCY_CODE_XNO, ClientSignerConfig, ERROR_ACCOUNT_NOT_FOUND, ERROR_AMOUNT_MISMATCH, ERROR_BLOCK_ALREADY_CONFIRMED, ERROR_BLOCK_AMOUNT_MISMATCH, ERROR_BLOCK_AWAITING_CONFIRMATION, ERROR_BLOCK_GENERATION, ERROR_BLOCK_NOT_BROADCAST, ERROR_CONFIG, ERROR_CONFIG_INVALID_RPC_URL, ERROR_CONFIG_TEXT_INVALID_CONFIG, ERROR_CONFIG_TEXT_RPC_URL_NOT_SET, ERROR_FACILITATOR, ERROR_FRONTIER_NOT_CONFIRMED, ERROR_INVALID_ASSET, ERROR_INVALID_BLOCK, ERROR_INVALID_WORK, ERROR_NANO_RPC, ERROR_NANO_WORK_GENERATION, ERROR_NETWORK_MISMATCH, ERROR_NOT_ENOUGH_BALANCE, ERROR_NO_ACCOUNT_FRONTIER, ERROR_PAYTO_LINK_MISMATCH, ERROR_PREVIOUS_NOT_FRONTIER, ERROR_PRICE, ERROR_RAW_AMOUNT, ERROR_SIGNER, ERROR_TIMEOUT_EXPIRED, ERROR_UNSUPPORTED_NETWORK, ERROR_UNSUPPORTED_SCHEME, ERROR_UNSUPPORTED_X402_VERSION, ERROR_WORK_UNAVAILABLE, FacilitatorSignerConfig, GenerateSendBlockParams, GenerateWorkParams, GetAccountInfoParams, GetBlockInfoParams, HelperConfigDeprecated, NANO_BETANET_CAIP2, NANO_MAINNET_CAIP2, NANO_TESTNET_CAIP2, NANO_WILDCARD_CAIP2, ONE_SECOND, ProcessBlockParams, ProcessBlockSuccess, ResourceServerSignerConfig, SEND_BLOCK_WORK_THRESHOLD_BETANET, SEND_BLOCK_WORK_THRESHOLD_MAINNET, SUPPORTED_NANO_NETWORKS, SignerClass, WorkGenerator, createClientNanoSigner, createFacilitatorNanoSigner, createResourceServerNanoSigner, deriveAccountFromPrivateKey, fromHelperConfig, priceNanoUnits, priceRawUnits };
+export { AccountInfoSuccess, AfterWorkGenerationHook, BeforeWorkGenerationHook, BlockInfoSuccess, CLIENT_NO_WORK, CURRENCY_CODE_XNO, ClientSignerConfig, ERROR_ACCOUNT_NOT_FOUND, ERROR_AMOUNT_MISMATCH, ERROR_BLOCK_ALREADY_CONFIRMED, ERROR_BLOCK_AMOUNT_MISMATCH, ERROR_BLOCK_AWAITING_CONFIRMATION, ERROR_BLOCK_GENERATION, ERROR_BLOCK_NOT_BROADCAST, ERROR_CONFIG, ERROR_CONFIG_INVALID_RPC_URL, ERROR_CONFIG_TEXT_INVALID_CONFIG, ERROR_CONFIG_TEXT_RPC_URL_NOT_SET, ERROR_FACILITATOR, ERROR_FRONTIER_NOT_CONFIRMED, ERROR_INVALID_ASSET, ERROR_INVALID_BLOCK, ERROR_INVALID_WORK, ERROR_NANO_RPC, ERROR_NANO_WORK_GENERATION, ERROR_NETWORK_MISMATCH, ERROR_NOT_ENOUGH_BALANCE, ERROR_NO_ACCOUNT_FRONTIER, ERROR_PAYTO_LINK_MISMATCH, ERROR_PREVIOUS_NOT_FRONTIER, ERROR_PRICE, ERROR_RAW_AMOUNT, ERROR_SIGNER, ERROR_TIMEOUT_EXPIRED, ERROR_UNSUPPORTED_NETWORK, ERROR_UNSUPPORTED_SCHEME, ERROR_UNSUPPORTED_X402_VERSION, ERROR_WORK_UNAVAILABLE, FacilitatorSignerConfig, GenerateSendBlockParams, GenerateWorkParams, GetAccountInfoParams, GetBlockInfoParams, HelperConfigDeprecated, NANO_BETANET_CAIP2, NANO_MAINNET_CAIP2, NANO_TESTNET_CAIP2, ONE_SECOND, ProcessBlockParams, ProcessBlockSuccess, ResourceServerSignerConfig, SEND_BLOCK_WORK_THRESHOLD_BETANET, SEND_BLOCK_WORK_THRESHOLD_MAINNET, SUPPORTED_NANO_NETWORKS, SignerClass, WorkGenerator, createClientNanoSigner, createFacilitatorNanoSigner, createResourceServerNanoSigner, deriveAccountFromPrivateKey, fromHelperConfig, priceNanoUnits, priceRawUnits };

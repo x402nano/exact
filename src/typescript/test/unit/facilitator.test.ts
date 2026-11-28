@@ -21,7 +21,8 @@ import {
   MOCK_SETTLED_BLOCK_HASH,
   NETWORK,
   UNSUPPORTED_X402_VERSION,
-  UNSUPPORTED_NETWORK,
+  UNSUPPORTED_NETWORK_PREFIX,
+  UNSUPPORTED_NETWORK_IDENTIFIER,
   UNSUPPORTED_ASSET,
   MOCK_SIGNER_SMALL_BALANCE,
 } from "./setup";
@@ -66,12 +67,26 @@ describe("@x402nano/exact - Facilitator", () => {
 
   // -----
 
-  it("should reject an unsupported network", async () => {
+  it("should reject an unsupported network prefix", async () => {
     expect(
       await facilitator.verify(
         {
           ...MOCK_PAYMENT_PAYLOAD,
-          accepted: { ...MOCK_PAYMENT_PAYLOAD.accepted, network: UNSUPPORTED_NETWORK },
+          accepted: { ...MOCK_PAYMENT_PAYLOAD.accepted, network: UNSUPPORTED_NETWORK_PREFIX },
+        },
+        MOCK_PAYMENT_REQUIREMENT_A,
+      ),
+    ).toHaveProperty("invalidReason", ERROR_UNSUPPORTED_NETWORK);
+  });
+
+  // -----
+
+  it("should reject an unsupported network identifier", async () => {
+    expect(
+      await facilitator.verify(
+        {
+          ...MOCK_PAYMENT_PAYLOAD,
+          accepted: { ...MOCK_PAYMENT_PAYLOAD.accepted, network: UNSUPPORTED_NETWORK_IDENTIFIER },
         },
         MOCK_PAYMENT_REQUIREMENT_A,
       ),

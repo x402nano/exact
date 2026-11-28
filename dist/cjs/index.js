@@ -72,7 +72,6 @@ __export(typescript_exports, {
   NANO_BETANET_CAIP2: () => NANO_BETANET_CAIP2,
   NANO_MAINNET_CAIP2: () => NANO_MAINNET_CAIP2,
   NANO_TESTNET_CAIP2: () => NANO_TESTNET_CAIP2,
-  NANO_WILDCARD_CAIP2: () => NANO_WILDCARD_CAIP2,
   ONE_SECOND: () => ONE_SECOND,
   SEND_BLOCK_WORK_THRESHOLD_BETANET: () => SEND_BLOCK_WORK_THRESHOLD_BETANET,
   SEND_BLOCK_WORK_THRESHOLD_MAINNET: () => SEND_BLOCK_WORK_THRESHOLD_MAINNET,
@@ -158,18 +157,13 @@ var import_types2 = require("nano-sdk/types");
 var import_blocks = require("nano-sdk/blocks");
 
 // src/typescript/constants.ts
-var NANO_MAINNET_CAIP2 = "nano:mainnet";
-var NANO_BETANET_CAIP2 = "nano:betanet";
-var NANO_TESTNET_CAIP2 = "nano:testnet";
-var NANO_WILDCARD_CAIP2 = "nano:*";
+var NANO_NETWORK_PREFIX = "nano:";
+var NANO_MAINNET_CAIP2 = `${NANO_NETWORK_PREFIX}mainnet`;
+var NANO_BETANET_CAIP2 = `${NANO_NETWORK_PREFIX}betanet`;
+var NANO_TESTNET_CAIP2 = `${NANO_NETWORK_PREFIX}testnet`;
+var SUPPORTED_NANO_NETWORKS = [NANO_MAINNET_CAIP2, NANO_BETANET_CAIP2, NANO_TESTNET_CAIP2];
 var SEND_BLOCK_WORK_THRESHOLD_MAINNET = "fffffff800000000";
 var SEND_BLOCK_WORK_THRESHOLD_BETANET = "fffff00000000000";
-var SUPPORTED_NANO_NETWORKS = [
-  NANO_MAINNET_CAIP2,
-  NANO_BETANET_CAIP2,
-  NANO_TESTNET_CAIP2,
-  NANO_WILDCARD_CAIP2
-];
 var ERROR_SIGNER = "error_signer";
 var ERROR_CONFIG = "error_config";
 var ERROR_BLOCK_GENERATION = "error_block_generation";
@@ -516,7 +510,6 @@ var import_bignumber2 = __toESM(require("bignumber.js"));
 var import_crypto2 = require("nano-sdk/crypto");
 var import_blocks2 = require("nano-sdk/blocks");
 var SUPPORTED_X402_VERSIONS = [2];
-var NANO_NETWORK_PREFIX = "nano:";
 function constructVerifyInvalidResponse(payer) {
   return function(invalidReason) {
     return {
@@ -783,7 +776,7 @@ var ExactNanoScheme3 = class {
       if (requirements.scheme !== this.scheme || payload.accepted.scheme !== this.scheme) {
         return constructVerifyInvalidResponse_(ERROR_UNSUPPORTED_SCHEME);
       }
-      if (!requirements.network.startsWith(NANO_NETWORK_PREFIX) || !payload.accepted.network.startsWith(NANO_NETWORK_PREFIX)) {
+      if (!SUPPORTED_NANO_NETWORKS.includes(requirements.network) || !SUPPORTED_NANO_NETWORKS.includes(payload.accepted.network)) {
         return constructVerifyInvalidResponse_(ERROR_UNSUPPORTED_NETWORK);
       }
       if (requirements.network !== payload.accepted.network) {
@@ -1293,7 +1286,6 @@ var priceNanoUnits2 = priceNanoUnits;
   NANO_BETANET_CAIP2,
   NANO_MAINNET_CAIP2,
   NANO_TESTNET_CAIP2,
-  NANO_WILDCARD_CAIP2,
   ONE_SECOND,
   SEND_BLOCK_WORK_THRESHOLD_BETANET,
   SEND_BLOCK_WORK_THRESHOLD_MAINNET,

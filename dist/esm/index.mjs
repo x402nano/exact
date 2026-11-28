@@ -3,10 +3,10 @@ import {
 } from "./chunk-I4PM46R4.mjs";
 import {
   ExactNanoScheme as ExactNanoScheme2
-} from "./chunk-NUO6S6HD.mjs";
+} from "./chunk-IOJQ2APO.mjs";
 import {
   ExactNanoScheme as ExactNanoScheme3
-} from "./chunk-QDZU4PEU.mjs";
+} from "./chunk-YYG2M5FD.mjs";
 import {
   CLIENT_NO_WORK,
   CLIENT_SIGNER_CONFIG,
@@ -46,7 +46,6 @@ import {
   NANO_BETANET_CAIP2,
   NANO_MAINNET_CAIP2,
   NANO_TESTNET_CAIP2,
-  NANO_WILDCARD_CAIP2,
   ONE_SECOND,
   RESOURCE_SERVER_SIGNER_CONFIG,
   SEND_BLOCK_WORK_THRESHOLD_BETANET,
@@ -62,7 +61,7 @@ import {
   validateNanoAccountPrivateKey,
   validateNanoRpcUrl,
   validateNanoWorkGenerationUrl
-} from "./chunk-AIGAD5OB.mjs";
+} from "./chunk-DL7VD4OS.mjs";
 import {
   __publicField
 } from "./chunk-NSSMTXJJ.mjs";
@@ -470,7 +469,6 @@ export {
   NANO_BETANET_CAIP2,
   NANO_MAINNET_CAIP2,
   NANO_TESTNET_CAIP2,
-  NANO_WILDCARD_CAIP2,
   ONE_SECOND,
   SEND_BLOCK_WORK_THRESHOLD_BETANET,
   SEND_BLOCK_WORK_THRESHOLD_MAINNET,

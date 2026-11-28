@@ -42,6 +42,10 @@ var import_types2 = require("nano-sdk/types");
 var import_blocks = require("nano-sdk/blocks");
 
 // src/typescript/constants.ts
+var NANO_NETWORK_PREFIX = "nano:";
+var NANO_MAINNET_CAIP2 = `${NANO_NETWORK_PREFIX}mainnet`;
+var NANO_BETANET_CAIP2 = `${NANO_NETWORK_PREFIX}betanet`;
+var NANO_TESTNET_CAIP2 = `${NANO_NETWORK_PREFIX}testnet`;
 var ERROR_PRICE = "error_price";
 var ERROR_RAW_AMOUNT = "error_raw_amount";
 var CURRENCY_CODE_XNO = "XNO";

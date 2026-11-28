@@ -24,9 +24,10 @@ import {
   ERROR_UNSUPPORTED_X402_VERSION,
   ERROR_WORK_UNAVAILABLE,
   ONE_SECOND,
+  SUPPORTED_NANO_NETWORKS,
   difficultyByNetwork,
   ensureNanoPrefix
-} from "./chunk-AIGAD5OB.mjs";
+} from "./chunk-DL7VD4OS.mjs";
 import {
   __publicField
 } from "./chunk-NSSMTXJJ.mjs";
@@ -42,7 +43,6 @@ import {
 } from "nano-sdk/crypto";
 import { StateBlock } from "nano-sdk/blocks";
 var SUPPORTED_X402_VERSIONS = [2];
-var NANO_NETWORK_PREFIX = "nano:";
 function constructVerifyInvalidResponse(payer) {
   return function(invalidReason) {
     return {
@@ -309,7 +309,7 @@ var ExactNanoScheme = class {
       if (requirements.scheme !== this.scheme || payload.accepted.scheme !== this.scheme) {
         return constructVerifyInvalidResponse_(ERROR_UNSUPPORTED_SCHEME);
       }
-      if (!requirements.network.startsWith(NANO_NETWORK_PREFIX) || !payload.accepted.network.startsWith(NANO_NETWORK_PREFIX)) {
+      if (!SUPPORTED_NANO_NETWORKS.includes(requirements.network) || !SUPPORTED_NANO_NETWORKS.includes(payload.accepted.network)) {
         return constructVerifyInvalidResponse_(ERROR_UNSUPPORTED_NETWORK);
       }
       if (requirements.network !== payload.accepted.network) {
@@ -418,4 +418,4 @@ var ExactNanoScheme = class {
 export {
   ExactNanoScheme
 };
-//# sourceMappingURL=chunk-QDZU4PEU.mjs.map
+//# sourceMappingURL=chunk-YYG2M5FD.mjs.map

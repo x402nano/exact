@@ -11,6 +11,7 @@ import { HashString, AccountString, WorkString } from "nano-sdk/types";
 import { SignerClass, ExactNanoPayload, ProcessBlockResponse } from "../types";
 import {
   CURRENCY_CODE_XNO,
+  SUPPORTED_NANO_NETWORKS,
   ERROR_UNSUPPORTED_X402_VERSION,
   ERROR_UNSUPPORTED_NETWORK,
   ERROR_NETWORK_MISMATCH,
@@ -50,11 +51,6 @@ import { StateBlock } from "nano-sdk/blocks";
  * List of supported x402 protocol versions by this implementation.
  */
 const SUPPORTED_X402_VERSIONS: number[] = [2];
-
-/**
- * Prefix used by all supported networks
- */
-const NANO_NETWORK_PREFIX = "nano:";
 
 /**
  * Constructs part of a standardized invalid verification response.
@@ -450,8 +446,8 @@ export class ExactNanoScheme implements SchemeNetworkFacilitator {
       // 3. Network Supported Check
 
       if (
-        !requirements.network.startsWith(NANO_NETWORK_PREFIX) ||
-        !payload.accepted.network.startsWith(NANO_NETWORK_PREFIX)
+        !SUPPORTED_NANO_NETWORKS.includes(requirements.network) ||
+        !SUPPORTED_NANO_NETWORKS.includes(payload.accepted.network)
       ) {
         return constructVerifyInvalidResponse_(ERROR_UNSUPPORTED_NETWORK);
       }

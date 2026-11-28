@@ -1,24 +1,30 @@
+import { Network } from "@x402/core/types";
 import { WorkDifficultyString } from "nano-sdk/types";
+
+/**
+ * Prefix used by all supported networks
+ */
+const NANO_NETWORK_PREFIX = "nano:";
 
 /**
  * CAIP-2 network identifier for Nano Mainnet.
  */
-export const NANO_MAINNET_CAIP2 = "nano:mainnet";
+export const NANO_MAINNET_CAIP2: Network = `${NANO_NETWORK_PREFIX}mainnet`;
 
 /**
  * CAIP-2 network identifier for Nano Betanet.
  */
-export const NANO_BETANET_CAIP2 = "nano:betanet";
+export const NANO_BETANET_CAIP2: Network = `${NANO_NETWORK_PREFIX}betanet`;
 
 /**
  * CAIP-2 network identifier for Nano Testnet.
  */
-export const NANO_TESTNET_CAIP2 = "nano:testnet";
+export const NANO_TESTNET_CAIP2: Network = `${NANO_NETWORK_PREFIX}testnet`;
 
 /**
- * CAIP-2 network identifier for all Nano networks.
+ * Supported Nano CAIP-2 networks for this mechanism.
  */
-export const NANO_WILDCARD_CAIP2 = "nano:*";
+export const SUPPORTED_NANO_NETWORKS = [NANO_MAINNET_CAIP2, NANO_BETANET_CAIP2, NANO_TESTNET_CAIP2];
 
 /**
  * Proof-of-Work difficulty threshold required for valid send blocks on Nano Mainnet.
@@ -31,16 +37,6 @@ export const SEND_BLOCK_WORK_THRESHOLD_MAINNET: WorkDifficultyString = "fffffff8
  * This value ensures send blocks meet the minimum difficulty requirements on betanet.
  */
 export const SEND_BLOCK_WORK_THRESHOLD_BETANET: WorkDifficultyString = "fffff00000000000";
-
-/**
- * Supported Nano CAIP-2 networks for this mechanism.
- */
-export const SUPPORTED_NANO_NETWORKS = [
-  NANO_MAINNET_CAIP2,
-  NANO_BETANET_CAIP2,
-  NANO_TESTNET_CAIP2,
-  NANO_WILDCARD_CAIP2,
-] as const;
 
 /**
  * Error codes used throughout the ExactNanoScheme implementation.

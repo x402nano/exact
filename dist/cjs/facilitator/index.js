@@ -40,7 +40,11 @@ module.exports = __toCommonJS(facilitator_exports);
 var import_bignumber2 = __toESM(require("bignumber.js"));
 
 // src/typescript/constants.ts
-var NANO_BETANET_CAIP2 = "nano:betanet";
+var NANO_NETWORK_PREFIX = "nano:";
+var NANO_MAINNET_CAIP2 = `${NANO_NETWORK_PREFIX}mainnet`;
+var NANO_BETANET_CAIP2 = `${NANO_NETWORK_PREFIX}betanet`;
+var NANO_TESTNET_CAIP2 = `${NANO_NETWORK_PREFIX}testnet`;
+var SUPPORTED_NANO_NETWORKS = [NANO_MAINNET_CAIP2, NANO_BETANET_CAIP2, NANO_TESTNET_CAIP2];
 var SEND_BLOCK_WORK_THRESHOLD_MAINNET = "fffffff800000000";
 var SEND_BLOCK_WORK_THRESHOLD_BETANET = "fffff00000000000";
 var ERROR_NANO_RPC = "error_nano_rpc";
@@ -205,7 +209,6 @@ function difficultyByNetwork(network) {
 var import_crypto2 = require("nano-sdk/crypto");
 var import_blocks2 = require("nano-sdk/blocks");
 var SUPPORTED_X402_VERSIONS = [2];
-var NANO_NETWORK_PREFIX = "nano:";
 function constructVerifyInvalidResponse(payer) {
   return function(invalidReason) {
     return {
@@ -472,7 +475,7 @@ var ExactNanoScheme = class {
       if (requirements.scheme !== this.scheme || payload.accepted.scheme !== this.scheme) {
         return constructVerifyInvalidResponse_(ERROR_UNSUPPORTED_SCHEME);
       }
-      if (!requirements.network.startsWith(NANO_NETWORK_PREFIX) || !payload.accepted.network.startsWith(NANO_NETWORK_PREFIX)) {
+      if (!SUPPORTED_NANO_NETWORKS.includes(requirements.network) || !SUPPORTED_NANO_NETWORKS.includes(payload.accepted.network)) {
         return constructVerifyInvalidResponse_(ERROR_UNSUPPORTED_NETWORK);
       }
       if (requirements.network !== payload.accepted.network) {
