@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.0 (2026-11-29)
+
+### 🚨 **Breaking Changes**
+
+- Exported constant `NANO_WILDCARD_CAIP2` removed as the concept of a wildcard CAIP-2 identifier is no longer supported.
+
+### 🗨️ **Changes**
+
+- **`Facilitator`** now verifies that a **Supported Network** identifier is being used, namely `nano:mainnet`, `nano:betanet`, or  `nano:testnet`.  Other network identifiers are not supported and return an Invalid Verification Response upon an attempted Verification.
+
 ## v1.1.0 (2026-11-19)
 
 ### 🗨️ **Changes**

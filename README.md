@@ -14,7 +14,7 @@ Implementation of [`exact`](https://github.com/x402nano/schemes/blob/main/exact.
 
 - Enables fixed-amount Nano (XNO) payments of any size over x402 protocol
 - `Client`, `Resource Server` & `Facilitator` component implementations
-- Supports the `nano:*` family of networks e.g. `nano:mainnet`, `nano:betanet`
+- Supports CAIP-2 identifiers `nano:mainnet`, `nano:betanet`, and `nano:testnet`
 - Ready-to-run [examples](https://github.com/x402nano/exact/tree/main/src/typescript/examples) (`Client` ↔ `Resource Server` ↔ `Facilitator`)
 
 ## Components
